@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://b83l8o11e8f1w"]
+
+[ext_resource type="Texture2D" uid="uid://dvmv1fbfl08nu" path="res://assests/ExpOrb/ball.png" id="1_4bplq"]
+[ext_resource type="Script" uid="uid://1fhc8wxwvr1o" path="res://scripts/ExpOrb.cs" id="1_8fsse"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8fsse"]
+radius = 14.560219
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ljut5"]
+atlas = ExtResource("1_4bplq")
+region = Rect2(0, 96, 99, 96)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_abhga"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ljut5")
+}],
+"loop": false,
+"name": &"ExpOrb",
+"speed": 0.0
+}]
+
+[node name="ExpOrb" type="Area2D" unique_id=298477050]
+collision_layer = 8
+script = ExtResource("1_8fsse")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=902843814]
+rotation = 0.41416353
+shape = SubResource("CircleShape2D_8fsse")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=690725727]
+rotation = -2.6651223
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_abhga")
+animation = &"ExpOrb"

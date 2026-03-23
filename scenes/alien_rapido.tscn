@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://c5c1gytv6hunn"]
+
+[ext_resource type="Script" uid="uid://mxpmaul84tc1" path="res://scripts/AlienRapido.cs" id="1_ajpbn"]
+[ext_resource type="PackedScene" uid="uid://b83l8o11e8f1w" path="res://scenes/exp_orb.tscn" id="2_a3bii"]
+[ext_resource type="Texture2D" uid="uid://c86oapxt6td20" path="res://assests/alien 3/creeper_idle.png" id="2_b75rj"]
+[ext_resource type="Texture2D" uid="uid://ca43pxl2jdiw6" path="res://assests/alien 3/creeper_run.png" id="3_a3bii"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ajpbn"]
+atlas = ExtResource("2_b75rj")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b75rj"]
+atlas = ExtResource("2_b75rj")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a3bii"]
+atlas = ExtResource("2_b75rj")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ptvd5"]
+atlas = ExtResource("2_b75rj")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_shq1a"]
+atlas = ExtResource("3_a3bii")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bjh2k"]
+atlas = ExtResource("3_a3bii")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ub5y2"]
+atlas = ExtResource("3_a3bii")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i5hyq"]
+atlas = ExtResource("3_a3bii")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ni7a0"]
+atlas = ExtResource("3_a3bii")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_46lrd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ajpbn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b75rj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a3bii")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ptvd5")
+}],
+"loop": true,
+"name": &"idle ",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_shq1a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bjh2k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ub5y2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i5hyq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ni7a0")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3vbw7"]
+height = 38.0
+
+[node name="alien_rapido" type="CharacterBody2D" unique_id=223944870]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_ajpbn")
+ExpOrbScene = ExtResource("2_a3bii")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=950278030]
+sprite_frames = SubResource("SpriteFrames_46lrd")
+animation = &"idle "
+frame_progress = 0.88419324
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1322061979 groups=["enemies"]]
+shape = SubResource("CapsuleShape2D_3vbw7")
